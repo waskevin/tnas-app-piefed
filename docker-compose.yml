@@ -1,6 +1,77 @@
 services:
+  db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: piefed
+      POSTGRES_PASSWORD: change-this-password
+      POSTGRES_DB: piefed
+    volumes:
+      - piefed_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U piefed -d piefed"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - piefed_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  piefed-permissions:
+    image: busybox:1.36
+    restart: "no"
+    user: "0:0"
+    command: ["sh", "-c", "mkdir -p /media /logs /tmpdata && chown -R 1000:1000 /media /logs /tmpdata"]
+    volumes:
+      - piefed_media:/media
+      - piefed_logs:/logs
+      - piefed_tmp:/tmpdata
+
   piefed:
     image: dockurr/piefed:1
     restart: unless-stopped
+    # The upstream entrypoint downloads optional community lists at startup.
+    # TOS NAS deployments may be offline, so run migrations and Gunicorn only;
+    # the optional list can be populated later when outbound access exists.
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["flask db upgrade && exec gunicorn --config gunicorn.conf.py --preload pyfedi:app"]
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      piefed-permissions:
+        condition: service_completed_successfully
     environment:
       TZ: Asia/Shanghai
+      FLASK_APP: pyfedi.py
+      DATABASE_URL: postgresql+psycopg2://piefed:change-this-password@db:5432/piefed
+      SECRET_KEY: change-this-secret-key-at-least-32-characters
+      SERVER_NAME: 127.0.0.1:10191
+      CACHE_TYPE: FileSystemCache
+      CACHE_DIR: /tmp/piefed
+      CACHE_REDIS_URL: redis://redis:6379/1
+      CELERY_BROKER_URL: redis://redis:6379/0
+      HTTP_PROTOCOL: http
+    ports:
+      - "10191:5000"
+    volumes:
+      - piefed_media:/app/app/static/media
+      - piefed_logs:/app/logs
+      - piefed_tmp:/app/app/static/tmp
+
+volumes:
+  piefed_pgdata:
+  piefed_redis:
+  piefed_media:
+  piefed_logs:
+  piefed_tmp:
+

@@ -1,6 +1,6 @@
 {
   "name": "PieFed",
-  "source": "https://join.piefed.social",
+  "source": "https://codeberg.org/rimu/pyfedi",
   "docker_image": "dockurr/piefed:1",
   "version": "1",
   "repository": "https://github.com/waskevin/tnas-app-piefed",
@@ -8,6 +8,7 @@
     "linux/amd64",
     "linux/arm64"
   ],
-  "description": "PieFed container application prepared for TerraMaster TOS",
+  "description": "PieFed is a federated discussion and link-aggregation platform written in Python with Flask, with moderation tools and persistent PostgreSQL, Redis and media storage.",
   "submission_status": "not_submitted"
 }
+

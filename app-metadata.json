@@ -8,6 +8,5 @@
     "linux/amd64",
     "linux/arm64"
   ],
-  "description": "PieFed is a federated discussion and link-aggregation platform written in Python with Flask, with moderation tools and persistent PostgreSQL, Redis and media storage.",
-  "submission_status": "not_submitted"
+  "description": "PieFed is a federated discussion and link-aggregation platform written in Python with Flask, with moderation tools and persistent PostgreSQL, Redis and media storage."
 }

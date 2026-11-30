@@ -53,3 +53,7 @@ Compose 按官方安装要求提供 PostgreSQL、Redis 和 PieFed Web 服务；T
 - README.md：项目说明与双架构部署说明。
 - app-metadata.json：镜像、版本和架构元数据。
 - docker-compose.yml：基础容器启动示例。
+
+## 仓库文件说明
+
+`README.md` 为用户说明，`docker-compose.yml` 为部署配置，`app-metadata.json` 为应用元数据；其余文件按应用实际目录提供。

@@ -4,7 +4,7 @@ PieFed  是面向 TerraMaster TOS 的应用说明与部署文档。
 
 ## 应用简介
 
-PieFed 是一个使用 Python/Flask 构建的联邦讨论与链接聚合平台，兼容 Lemmy/Mbin，并提供社区管理和审核工具。
+PieFed 是一个使用 Python/Flask 构建的联邦讨论与链接聚合平台，兼容 Lemmy/Mbin，并提供社区管理工具。
 
 - 上游项目：https://codeberg.org/rimu/pyfedi
 - Docker 镜像：dockurr/piefed:1
